@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name" translatable="false">GitTask</string>
+    <style name="AppTheme" parent="OneUITheme">
+        <item name="colorAccent">@color/brand_blue</item>
+        <item name="colorPrimary">?attr/colorAccent</item>
+        <item name="colorPrimaryDark">?attr/colorAccent</item>
+        <item name="colorControlActivated">?attr/colorAccent</item>
+        <item name="android:colorAccent">?attr/colorAccent</item>
+    </style>
+    <style name="AppTheme.System">
+        <item name="colorAccent">@color/system_accent</item>
+    </style>
+    <style name="AppTheme.Violet">
+        <item name="colorAccent">@color/brand_violet</item>
+    </style>
+    <style name="AppTheme.Teal">
+        <item name="colorAccent">@color/brand_teal</item>
+    </style>
+    <style name="AppTheme.Rose">
+        <item name="colorAccent">@color/brand_rose</item>
+    </style>
+    <dimen name="control_touch_size">48dp</dimen>
+    <dimen name="action_button_spacing">8dp</dimen>
+    <dimen name="list_gutter">16dp</dimen>
+    <dimen name="group_radius">26dp</dimen>
+</resources>

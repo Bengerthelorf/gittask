@@ -1,0 +1,8 @@
+<resources>
+    <style name="SheetTheme" parent="OneUI.BottomSheetDialog.Light">
+        <item name="bottomSheetStyle">@style/SheetPanel</item>
+    </style>
+    <style name="SheetPanel" parent="OneUI.BottomSheetStyle">
+        <item name="topBottomInset">0dp</item>
+    </style>
+</resources>

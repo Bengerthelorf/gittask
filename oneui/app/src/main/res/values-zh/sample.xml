@@ -1,0 +1,32 @@
+<resources>
+    <string name="demo_name">光影手记</string>
+    <string name="demo_note">随身的胶片冲洗室</string>
+    <string name="demo_export">调整默认导出尺寸</string>
+    <string name="demo_export_info">按照片长边等比缩放</string>
+    <string name="demo_export_a">长边 2560 像素，保留更多细节</string>
+    <string name="demo_export_b">长边 2048 像素，方便分享</string>
+    <string name="demo_film">整理胶片预设</string>
+    <string name="demo_film_info">按彩色和黑白分组</string>
+    <string name="demo_album">设计相册封面</string>
+    <string name="demo_preview">优化夜景预览</string>
+    <string name="demo_preview_info">深色模式下保留阴影细节</string>
+    <string name="demo_list">添加底片索引页</string>
+    <string name="demo_list_info">按拍摄顺序排列 36 张照片</string>
+    <string name="demo_gesture">双击放大照片</string>
+    <string name="demo_remember">记住上次使用的滤镜</string>
+    <string name="demo_remember_info">重新打开编辑器时恢复强度</string>
+    <string name="demo_grid">对齐照片网格</string>
+    <string name="demo_backup">备份原片</string>
+    <string name="demo_share">生成分享缩略图</string>
+    <string name="demo_share_info">缩略图控制在 300 KB 以内</string>
+    <string name="demo_branch_export">导出与分享</string>
+    <string name="demo_branch_filters">滤镜与预设</string>
+    <string name="demo_route">京都散步</string>
+    <string name="demo_route_note">春日周末的步行路线</string>
+    <string name="demo_route_tasks">预订车票 · 找一家町屋旅馆 · 规划鸭川路线 · 保存离线地图 · 带上相机</string>
+    <string name="demo_product_note">Android 端界面与交互</string>
+    <string name="demo_product_tasks">检查字体层级 · 绘制合并时间线 · 设计空状态 · 适配深色模式 · 测试大字号 · 检查返回手势</string>
+    <string name="demo_home">阳台花园</string>
+    <string name="demo_home_note">香草种植和花架改造</string>
+    <string name="demo_home_tasks">测量阳台尺寸 · 挑选花架 · 给迷迭香换盆 · 播种罗勒</string>
+</resources>

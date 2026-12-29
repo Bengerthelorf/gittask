@@ -1,0 +1,32 @@
+<resources>
+    <string name="demo_name">Film Diary</string>
+    <string name="demo_note">A pocket darkroom for film photos</string>
+    <string name="demo_export">Set the default export size</string>
+    <string name="demo_export_info">Use the long edge of the photo</string>
+    <string name="demo_export_a">Use 2,560 px on the long edge</string>
+    <string name="demo_export_b">Use 2,048 px for sharing</string>
+    <string name="demo_film">Organize film presets</string>
+    <string name="demo_film_info">Group by color and black &amp; white</string>
+    <string name="demo_album">Design the album cover</string>
+    <string name="demo_preview">Fine-tune night previews</string>
+    <string name="demo_preview_info">Preserve shadow detail in dark mode</string>
+    <string name="demo_list">Add a contact sheet</string>
+    <string name="demo_list_info">Arrange 36 frames in shooting order</string>
+    <string name="demo_gesture">Double-tap to zoom</string>
+    <string name="demo_remember">Remember the last filter</string>
+    <string name="demo_remember_info">Restore intensity when reopening the editor</string>
+    <string name="demo_grid">Align the photo grid</string>
+    <string name="demo_backup">Back up the original photo</string>
+    <string name="demo_share">Generate sharing thumbnails</string>
+    <string name="demo_share_info">Keep thumbnails under 300 KB</string>
+    <string name="demo_branch_export">Export and sharing</string>
+    <string name="demo_branch_filters">Filters and presets</string>
+    <string name="demo_route">Kyoto on foot</string>
+    <string name="demo_route_note">A spring weekend in Kyoto</string>
+    <string name="demo_route_tasks">Book the train · Find a guesthouse · Plan the river walk · Save offline maps · Pack a camera</string>
+    <string name="demo_product_note">Android interface and interactions</string>
+    <string name="demo_product_tasks">Review typography · Merge timeline · Design empty state · Add dark mode · Test large text · Test Back</string>
+    <string name="demo_home">Balcony garden</string>
+    <string name="demo_home_note">Herbs and a new potting bench</string>
+    <string name="demo_home_tasks">Measure the balcony · Pick a shelf · Repot rosemary · Sow basil</string>
+</resources>

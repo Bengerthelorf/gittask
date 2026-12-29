@@ -1,0 +1,7 @@
+<androidx.appcompat.widget.AppCompatButton xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/OneUI.ButtonStyleColored"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/control_touch_size"
+    android:backgroundTint="?attr/colorPrimary"
+    android:textAllCaps="false" />

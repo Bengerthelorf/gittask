@@ -3,6 +3,10 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.16-blue?logo=flutter)](https://flutter.dev)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
+[Native Android preview for One UI](oneui/README.md) · [Design guidelines](oneui/docs/design.md)
+
+The independent Kotlin app in `oneui/` supports offline tasks, branch comparisons, conflict resolution and backups. The Flutter project remains at the repository root.
+
 GitTask integrates Git workflows into task management, enabling efficient task tracking and seamless team collaboration through branch management, commit histories, and repository concepts.
 
 | ![1](assets/img/1.jpeg) | ![2](assets/img/2.jpeg) | ![3](assets/img/3.png) |

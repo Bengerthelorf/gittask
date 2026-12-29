@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="175dp" android:height="92dp"
+    android:viewportWidth="175" android:viewportHeight="92">
+    <path android:fillColor="@android:color/transparent"
+        android:pathData="M6,46 H175" android:strokeColor="?attr/colorAccent"
+        android:strokeWidth="3.2" android:strokeLineCap="round" />
+    <path android:fillColor="@android:color/transparent"
+        android:pathData="M43,46 C62,46 54,17 76,17 H108 C132,17 122,46 144,46"
+        android:strokeColor="@color/brand_violet" android:strokeWidth="3.2" />
+    <path android:fillColor="@android:color/transparent"
+        android:pathData="M80,46 C102,46 93,75 115,75 H175"
+        android:strokeColor="@color/brand_teal" android:strokeWidth="3.2" />
+    <path android:fillColor="?attr/colorAccent"
+        android:pathData="M6,41a5,5 0,1 0,0 10a5,5 0,1 0,0 -10 M43,39a7,7 0,1 0,0 14a7,7 0,1 0,0 -14 M80,39a7,7 0,1 0,0 14a7,7 0,1 0,0 -14 M144,39a7,7 0,1 0,0 14a7,7 0,1 0,0 -14" />
+    <path android:fillColor="@color/brand_violet"
+        android:pathData="M76,11a6,6 0,1 0,0 12a6,6 0,1 0,0 -12 M108,11a6,6 0,1 0,0 12a6,6 0,1 0,0 -12" />
+    <path android:fillColor="@color/brand_teal"
+        android:pathData="M115,69a6,6 0,1 0,0 12a6,6 0,1 0,0 -12 M154,69a6,6 0,1 0,0 12a6,6 0,1 0,0 -12" />
+    <path android:fillColor="?android:attr/colorBackground"
+        android:pathData="M43,42.5a3.5,3.5 0,1 0,0 7a3.5,3.5 0,1 0,0 -7 M80,42.5a3.5,3.5 0,1 0,0 7a3.5,3.5 0,1 0,0 -7 M144,42.5a3.5,3.5 0,1 0,0 7a3.5,3.5 0,1 0,0 -7" />
+</vector>

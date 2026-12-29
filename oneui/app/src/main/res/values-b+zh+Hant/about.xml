@@ -1,0 +1,18 @@
+<resources>
+    <string name="about_section">關於</string>
+    <string name="tips">使用指南</string>
+    <string name="tip_status">變更工作狀態</string>
+    <string name="tip_status_body">輕點工作左側的圓圈，切換到下一個狀態。也可以長按圓圈，拖曳到螢幕底部想要的狀態。輕點工作內容即可查看歷史。</string>
+    <string name="tip_branch">在分支上嘗試新方案</string>
+    <string name="tip_branch_body">進入「分支」，點選加號並選擇起始分支。新分支會繼承目前的工作和既有歷史。往後的修改只影響正在使用的分支。</string>
+    <string name="tip_merge">檢查合併結果</string>
+    <string name="tip_merge_body">在來源分支的選單中選擇「合併至…」。檢查目標分支，輕點變更可比較前後版本。兩邊修改了同一處時，請先選好要保留的版本再確認。來源分支會保留。</string>
+    <string name="tip_files">備份與匯入</string>
+    <string name="tip_files_body">在設定中匯出備份會產生純文字 JSON 檔案，請妥善保管。匯入時會新增獨立副本。也可以選擇 Flutter 舊版未加密的 repositories.hive 檔案。</string>
+    <string name="design">介面設計</string>
+    <string name="design_body">下拉清單可以展開標題，左右滑動可在工作、分支和歷史間切換。標題列、頁籤、對話方塊和設定採用 One UI Design 與 SESL 元件。狀態同時用文字和圖形區分，更換配色也能辨認。</string>
+    <string name="licenses">開放原始碼授權</string>
+    <string name="credits">專案</string>
+    <string name="expand">展開</string>
+    <string name="collapse">收合</string>
+</resources>

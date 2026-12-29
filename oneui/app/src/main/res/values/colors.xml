@@ -1,0 +1,9 @@
+<resources>
+    <color name="brand_blue">#315EBF</color>
+    <color name="brand_violet">#7140C9</color>
+    <color name="brand_teal">#007773</color>
+    <color name="brand_rose">#BA3269</color>
+    <color name="system_accent">@color/sesl_primary_dark_color_light</color>
+    <color name="positive">#12764E</color>
+    <color name="danger">#BE3232</color>
+</resources>

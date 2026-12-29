@@ -1,0 +1,7 @@
+<resources>
+    <string name="already_merged">已合併</string>
+    <string name="in_branch">已合併至 %1$s</string>
+    <string name="merge_description">將 %1$s 合併至 %2$s</string>
+    <string name="system_palette">One UI 調色盤</string>
+    <string name="system_palette_help">由手機的「桌布與樣式」設定控制</string>
+</resources>

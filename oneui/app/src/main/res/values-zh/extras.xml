@@ -1,0 +1,9 @@
+<resources>
+    <string name="show_more">显示更多</string>
+    <string name="swap">交换分支</string>
+    <string name="keep_deletion">保留删除操作</string>
+    <string name="merge_action">合并更改</string>
+    <string name="start_task">开始任务</string>
+    <string name="finish_task">标为已完成</string>
+    <string name="reopen_task">移回待办</string>
+</resources>

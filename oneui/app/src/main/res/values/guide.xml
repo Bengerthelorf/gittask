@@ -1,0 +1,7 @@
+<resources>
+    <string name="already_merged">Merged</string>
+    <string name="in_branch">Already included in %1$s</string>
+    <string name="merge_description">Merge %1$s into %2$s</string>
+    <string name="system_palette">One UI color palette</string>
+    <string name="system_palette_help">Managed by your phone’s wallpaper and style settings</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="original">查看原版</string>
+    <string name="common_version">共同版本</string>
+    <string name="conflict_source">保留 %1$s 的版本</string>
+    <string name="task_named">任务 %1$s</string>
+    <string name="latest_change">上次更新于 %1$s</string>
+</resources>

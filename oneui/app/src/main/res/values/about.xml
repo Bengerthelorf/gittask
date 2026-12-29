@@ -1,0 +1,18 @@
+<resources>
+    <string name="about_section">About</string>
+    <string name="tips">Using GitTask</string>
+    <string name="tip_status">Move a task</string>
+    <string name="tip_status_body">Tap the circle to move to the next status. To pick a status, hold the circle and drag it to a destination at the bottom. Tap the task to view its history.</string>
+    <string name="tip_branch">Try a new branch</string>
+    <string name="tip_branch_body">In Branches, tap + and choose a starting branch. The new branch shares its history up to this point. Later edits on either branch stay separate until you merge.</string>
+    <string name="tip_merge">Review a merge</string>
+    <string name="tip_merge_body">Open the source branch’s menu, then choose Merge into. Check the destination and tap a change to compare versions. When both branches changed the same field, select the version to keep. The source stays intact.</string>
+    <string name="tip_files">Back up and import</string>
+    <string name="tip_files_body">Export from Settings to save a plain JSON file. Keep it somewhere private. Import adds separate copies. You can also import an unencrypted repositories.hive file from the Flutter app.</string>
+    <string name="design">Interface design</string>
+    <string name="design_body">Pull down on the list to expand the title. Swipe between Tasks, Branches and History. One UI Design and SESL provide the toolbar, tabs, dialogs and settings. Text and symbols identify task states even when colors change.</string>
+    <string name="licenses">Open source licenses</string>
+    <string name="credits">Project</string>
+    <string name="expand">Expand</string>
+    <string name="collapse">Collapse</string>
+</resources>

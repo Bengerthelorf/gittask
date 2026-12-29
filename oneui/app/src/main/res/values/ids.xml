@@ -1,0 +1,15 @@
+<resources>
+    <item name="input_title" type="id" />
+    <item name="input_description" type="id" />
+    <item name="input_state" type="id" />
+    <item name="input_parent" type="id" />
+    <item name="form_scroll" type="id" />
+    <item name="repo_action" type="id" />
+    <item name="task_action" type="id" />
+    <item name="branch_action" type="id" />
+    <item name="status_action" type="id" />
+    <item name="overflow" type="id" />
+    <item name="add_item" type="id" />
+    <item name="search_action" type="id" />
+    <item name="history_action" type="id" />
+</resources>

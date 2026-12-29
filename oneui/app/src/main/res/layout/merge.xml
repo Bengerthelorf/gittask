@@ -1,0 +1,23 @@
+<dev.oneuiproject.oneui.layout.ToolbarLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:expanded="false">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false" />
+    <LinearLayout
+        android:id="@+id/merge_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="8dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_location="footer">
+        <include android:id="@+id/confirm_merge" layout="@layout/primary" />
+    </LinearLayout>
+</dev.oneuiproject.oneui.layout.ToolbarLayout>

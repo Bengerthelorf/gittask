@@ -1,0 +1,7 @@
+<resources>
+    <string name="original">Original</string>
+    <string name="common_version">Before the branches diverged</string>
+    <string name="conflict_source">Keep the version from %1$s</string>
+    <string name="task_named">Task %1$s</string>
+    <string name="latest_change">Last updated %1$s</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="about_section">关于</string>
+    <string name="tips">使用指南</string>
+    <string name="tip_status">更改任务状态</string>
+    <string name="tip_status_body">轻点任务左侧的圆圈，切换到下一状态。也可以长按圆圈，拖到屏幕底部想要的状态。轻点任务正文就能查看它的历史。</string>
+    <string name="tip_branch">在分支上尝试新方案</string>
+    <string name="tip_branch_body">进入「分支」，点加号并选择起始分支。新分支会继承当前任务和已有历史。接下来的修改只影响你正在使用的分支。</string>
+    <string name="tip_merge">检查合并结果</string>
+    <string name="tip_merge_body">在来源分支的菜单里选择「合并到…」。检查目标分支，轻点改动可对比前后版本。两边修改了同一处时，先选好保留的版本再确认。来源分支会保留。</string>
+    <string name="tip_files">备份与导入</string>
+    <string name="tip_files_body">在设置里导出备份会生成明文 JSON 文件，请妥善保存。导入时会添加独立副本。也可以选择 Flutter 旧版的未加密 repositories.hive 文件。</string>
+    <string name="design">界面设计</string>
+    <string name="design_body">下拉列表可以展开标题，左右滑动可在任务、分支和历史间切换。标题栏、页签、弹窗和设置使用 One UI Design 与 SESL 组件。状态同时用文字和图形区分，换配色也能辨认。</string>
+    <string name="licenses">开源许可</string>
+    <string name="credits">项目</string>
+    <string name="expand">展开</string>
+    <string name="collapse">收起</string>
+</resources>
