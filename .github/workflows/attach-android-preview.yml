@@ -1,0 +1,64 @@
+name: Attach Android preview to a release draft
+
+# Stage signed files via the repository Git blobs API, then pass their blob IDs
+# and the APK checksum here. No signing key or APK is committed to the tree.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing draft tag, for example v2.1.0-preview
+        required: true
+        type: string
+      apk_blob:
+        description: Git blob ID of the signed APK
+        required: true
+        type: string
+      apk_sha256:
+        description: SHA-256 of the locally verified APK
+        required: true
+        type: string
+      guide_blob:
+        description: Optional Git blob ID of the Markdown testing guide
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      APK_BLOB: ${{ inputs.apk_blob }}
+      APK_SHA256: ${{ inputs.apk_sha256 }}
+      GUIDE_BLOB: ${{ inputs.guide_blob }}
+    steps:
+      - name: Verify the signed file and attach it to the draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview([.][0-9]+)?$ ]]
+          [[ "$APK_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          fetch_blob() {
+            [[ "$1" =~ ^[a-f0-9]{40}$ ]]
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/git/blobs/$1" > "$2"
+            test "$(git hash-object "$2")" = "$1"
+          }
+          apk="GitTask-${TAG#v}.apk"
+          fetch_blob "$APK_BLOB" "$apk"
+          printf '%s  %s\n' "$APK_SHA256" "$apk" > "$apk.sha256"
+          sha256sum --check "$apk.sha256"
+          files=("$apk" "$apk.sha256")
+          if [[ -n "$GUIDE_BLOB" ]]; then
+            guide="GitTask-${TAG#v}"
+            guide="${guide%-preview*}-QA.md"
+            fetch_blob "$GUIDE_BLOB" "$guide"
+            files+=("$guide")
+          fi
+          gh release upload "$TAG" "${files[@]}"
