@@ -25,7 +25,7 @@ GitTask 在本机保存完整仓库，首次安装不会自动上传。每个仓
 - 只有主分支的当前任务参与同步。非主分支任务需合并后才会发布。在外部修改会在主分支产生普通任务提交。标题和备注保持可读，无隐藏字符。
 - 点「立即同步」先读取外部变化，按字段和上次确认值比较。预览导入与写出数量，解决同字段冲突后确认。写入前再次读取外部状态。每张清单由一台已授权设备对接。换机接管前，先让原设备完成同步并停止写入，随后在新设备选择相同清单。
 - Google 只有两个状态。仅改标题时，未勾选的「进行中」仍为「进行中」。Microsoft 和 CalDAV 支持三态。富文本、部分特殊状态、重复项和内含闹钟的复杂日历对象可能跳过。标题、纯文本备注和状态之外的字段不主动修改。
-- 当前预览版不联动删除，同名任务不自动匹配。清单中失踪的项目保留关联，不推断用户删除。创建请求结果不明时先暂停。确认外部没有新建才可清除待核对状态。若外部已创建，先导出备份、核对两侧记录，再处理绑定，避免盲目重发。
+- 删除操作不联动，同名任务不自动匹配。清单中失踪的项目保留关联，不推断用户删除。创建请求结果不明时先暂停。确认外部没有新建才可清除待核对状态。若外部已创建，先导出备份、核对两侧记录，再处理绑定，避免盲目重发。
 
 ## 账号和服务配置
 
@@ -42,7 +42,7 @@ DAV 地址需要设备信任的 HTTPS 证书。不得在地址中嵌入用户名
 
 ### Google
 
-在同一 Google Cloud 项目启用 [Tasks API](https://developers.google.com/workspace/tasks/auth) 和 [Drive API](https://developers.google.com/workspace/drive/api/guides/appdata)。设置 OAuth 同意屏幕及测试用户。为每个包名和签名 SHA-1 组合创建 Android OAuth 客户端。测试包为 `io.gittask.app.qa`，正式包为 `io.gittask.app`。可用 `./gradlew :app:signingReport` 核对本机构建，也可用 `apksigner verify --print-certs` 核对实际安装包。用户设备需安装可用的 Google Play 服务。仅登录任务清单不会触发网盘上传。
+在同一 Google Cloud 项目启用 [Tasks API](https://developers.google.com/workspace/tasks/auth) 和 [Drive API](https://developers.google.com/workspace/drive/api/guides/appdata)。设置 OAuth 同意屏幕及测试用户。为每个包名和签名 SHA-1 组合创建 Android OAuth 客户端。GitHub 发布的个人安装包为 `io.gittask.app.qa`，原应用包名为 `io.gittask.app`。可用 `./gradlew :app:signingReport` 核对本机构建，也可用 `apksigner verify --print-certs` 核对实际安装包。用户设备需安装可用的 Google Play 服务。仅登录任务清单不会触发网盘上传。
 
 ### Microsoft
 
@@ -56,4 +56,4 @@ DAV 地址需要设备信任的 HTTPS 证书。不得在地址中嵌入用户名
 
 ## 发布前验证
 
-在 `oneui` 目录运行 `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assemblePreview :app:assembleRelease`。单元测试使用内存存储和本地 HTTP 测试服务器验证请求，正式连接仅使用 HTTPS。模拟器测试覆盖同步入口和凭据读写。每个实际部署仍需用注册过的测试账号检查授权、撤销、续期、网盘配额、首次恢复和双端并发。
+在 `oneui` 目录运行 `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease -PgitTaskPersonalInstall=true`。单元测试使用内存存储和本地 HTTP 测试服务器验证请求，正式连接仅使用 HTTPS。模拟器测试覆盖同步入口和凭据读写。每个实际部署仍需用注册过的测试账号检查授权、撤销、续期、网盘配额、首次恢复和双端并发。

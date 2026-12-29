@@ -8,14 +8,15 @@ android {
 
     val microsoftId = providers.gradleProperty("gitTaskMicrosoftClientId")
         .orElse(providers.environmentVariable("GITTASK_MICROSOFT_CLIENT_ID")).orElse("").get()
+    val personalInstall = providers.gradleProperty("gitTaskPersonalInstall").orNull == "true"
     require(microsoftId.isEmpty() || microsoftId.matches(Regex("[0-9a-fA-F-]{36}")))
     defaultConfig {
         buildConfigField("String", "MICROSOFT_CLIENT_ID", "\"$microsoftId\"")
         applicationId = "io.gittask.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1.0-preview"
+        versionCode = 4
+        versionName = "2.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -24,15 +25,15 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-        }
-        create("preview") {
-            initWith(getByName("release"))
-            applicationIdSuffix = ".qa"
-            signingConfig = signingConfigs.getByName("debug")
-            matchingFallbacks += "release"
+            // Preserve the installed package and its registered Google OAuth certificate.
+            if (personalInstall) {
+                applicationIdSuffix = ".qa"
+                signingConfig = signingConfigs.getByName("debug")
+            }
         }
     }
-    sourceSets.getByName("preview").res.srcDir("src/debug/res")
+    sourceSets.getByName("debug").res.srcDir("src/qa/res")
+    if (personalInstall) sourceSets.getByName("release").res.srcDir("src/qa/res")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21

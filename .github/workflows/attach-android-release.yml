@@ -1,4 +1,4 @@
-name: Attach Android preview to a release draft
+name: Attach Android APK to a release draft
 
 # Stage signed files via the repository Git blobs API, then pass their blob IDs
 # and the APK checksum here. No signing key or APK is committed to the tree.
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing draft tag, for example v2.1.0-preview
+        description: Existing draft tag, for example v2.1.0
         required: true
         type: string
       apk_blob:
@@ -18,7 +18,7 @@ on:
         required: true
         type: string
       guide_blob:
-        description: Optional Git blob ID of the Markdown testing guide
+        description: Optional Git blob ID of the Markdown user guide
         required: false
         type: string
 
@@ -42,7 +42,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview([.][0-9]+)?$ ]]
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           [[ "$APK_SHA256" =~ ^[a-f0-9]{64}$ ]]
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
           fetch_blob() {
@@ -56,8 +56,7 @@ jobs:
           sha256sum --check "$apk.sha256"
           files=("$apk" "$apk.sha256")
           if [[ -n "$GUIDE_BLOB" ]]; then
-            guide="GitTask-${TAG#v}"
-            guide="${guide%-preview*}-QA.md"
+            guide="GitTask-${TAG#v}-Guide.md"
             fetch_blob "$GUIDE_BLOB" "$guide"
             files+=("$guide")
           fi

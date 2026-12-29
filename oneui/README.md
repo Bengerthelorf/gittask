@@ -1,14 +1,14 @@
 # GitTask for One UI
 
-GitTask 的原生 Android 预览版。一个仓库存放一组任务，新分支从当前进度出发。你可以放心改动两份方案，最后对比差异，再把选中的改动合回目标分支。
+GitTask 的原生 Android 版。一个仓库存放一组任务，新分支从当前进度出发。你可以放心改动两份方案，最后对比差异，再把选中的改动合回目标分支。
 
-[同步与备份](docs/sync.md) · [界面规范](docs/design.md) · [依赖与授权](NOTICE.md) · [Flutter 工程](../README.md)
+[下载 APK](https://github.com/Bengerthelorf/gittask/releases/latest) · [同步与备份](docs/sync.md) · [界面规范](docs/design.md) · [依赖与授权](NOTICE.md) · [Flutter 工程](../README.md)
 
 | 仓库 | 任务 | 历史 | 合并预览 |
 | --- | --- | --- | --- |
 | ![仓库](docs/screenshots/home.png) | ![任务](docs/screenshots/tasks.png) | ![历史](docs/screenshots/history.png) | ![合并预览](docs/screenshots/merge.png) |
 
-以上截图来自 Android 14 模拟器上安装的 `preview` 构建，分辨率 864 × 1872。可查看[更多页面与深色模式](docs/design.md#界面示例)。
+以上截图来自 Android 14 模拟器，分辨率 864 × 1872。可查看[更多页面与深色模式](docs/design.md#界面示例)。
 
 ## 体验一次合并
 
@@ -27,7 +27,7 @@ GitTask 的原生 Android 预览版。一个仓库存放一组任务，新分支
 | 历史同步和版本备份 | WebDAV、Google Drive、OneDrive | 仓库、分支、全部提交及清单关联 |
 | 任务清单 | Google Tasks、Microsoft To Do、CalDAV | 主分支的标题、纯文本备注和状态 |
 
-历史版本以明文 JSON 存储。请使用私有存储。云端删除不会自动清除本机记录。预览版的清单同步需要点「立即同步」并确认，不会跨服务传播删除。首次绑定建议用空清单，已有同名任务会独立保留。Google 和 Microsoft 接入需要各自的应用注册。参见[账号配置、换机和验证步骤](docs/sync.md)。
+历史版本以明文 JSON 存储。请使用私有存储。云端删除不会自动清除本机记录。清单同步需要点「立即同步」并确认，不会跨服务传播删除。首次绑定建议用空清单，已有同名任务会独立保留。Google 和 Microsoft 接入需要各自的应用注册。参见[账号配置、换机和验证步骤](docs/sync.md)。
 
 ## 数据与兼容性
 
@@ -35,7 +35,7 @@ GitTask 的原生 Android 预览版。一个仓库存放一组任务，新分支
 - 新建、编辑、删除任务和切换状态都会形成提交。每个分支记录自己的最新提交，分支之间共享历史。合并以共同祖先为基准，自动合并互不冲突的字段。同一字段的不同改动、删除与修改并存时，需要用户选择。全部选好后才可提交。来源分支保持不变。
 - 应用使用私有目录下的 `catalog.json` 和 Android `AtomicFile` 保存数据。设置里可以通过系统文件选择器导出明文 JSON 备份。导入会添加独立的仓库副本，重名或相同 ID 不会覆盖已有仓库。手动导入的文件上限为 32 MiB。
 - 支持读取本项目 Flutter 版写出的未加密 Hive 2 `repositories.hive`。旧版没有给合并保存完整逐项差异。迁移会保留原合并消息、去重继承的提交，并以保存的任务快照校正最终状态。无法可靠还原的旧合并连线不会被推测出来。
-- 正式版和预览版都显示为 `GitTask`。预览版的应用 ID 是 `io.gittask.app.qa`，可与原版并存。两者不共享私有目录，测试版不能自行读取另一应用里的数据。只有同包名、同签名且符合 Android 升级条件的安装，才有机会在首次加载时直接读取旧私有目录。原 Hive 文件不会被改写。请先保存备份，卸载旧应用会删除它的私有文件。
+- GitHub 发布的 Android APK 沿用 `io.gittask.app.qa` 和原有签名，应用名称为 `GitTask`。它可覆盖安装在同签名的旧版上，也可以与 Flutter 版 `io.gittask.app` 并存。不同包名的应用无法互相读取私有数据。请先保存备份，卸载旧应用会删除它的私有文件。
 
 ## 构建与验证
 
@@ -45,19 +45,19 @@ SESL 和 One UI Design 通过 GitHub Packages 分发。构建环境需设置 `ON
 
 ```sh
 ./gradlew :app:testDebugUnitTest :app:lintDebug
-./gradlew :app:assemblePreview :app:assembleRelease
+./gradlew :app:assembleRelease -PgitTaskPersonalInstall=true
 ```
 
 | 构建 | 应用 ID | 用途 |
 | --- | --- | --- |
-| `preview` | `io.gittask.app.qa` | 开启 R8 压缩，使用开发机的测试签名，可安装预览 |
+| `release` 加 `-PgitTaskPersonalInstall=true` | `io.gittask.app.qa` | 个人安装包，开启 R8 压缩，沿用原开发机的签名密钥 |
 | `debug` | `io.gittask.app.qa` | 可调试版本，适合设备测试 |
 | `release` | `io.gittask.app` | 未签名的发布构建，需原签名密钥才能覆盖原版 |
 
-预览包在 `app/build/outputs/apk/preview/app-preview.apk`。同一台设备上用相同签名切换 debug 和 preview 会沿用测试版数据。
+个人安装包在 `app/build/outputs/apk/release/app-release.apk`。此模式使用本机的 Android debug 密钥签名，构建本身不可调试。换机器构建时，只有保留原密钥才能覆盖升级并沿用已经注册的 Google OAuth 客户端。请妥善保管密钥，切勿提交至仓库。
 
 ```sh
-./gradlew :app:installPreview
+./gradlew :app:installRelease -PgitTaskPersonalInstall=true
 # 在专用的测试设备或模拟器上运行
 ./gradlew :app:connectedDebugAndroidTest
 ```
@@ -65,7 +65,9 @@ SESL 和 One UI Design 通过 GitHub Packages 分发。构建环境需设置 `ON
 构建后可用 Python 3 检查压缩后的主题 XML、包名、版本和权限。将 Build Tools 所在目录加入 `PATH` 或使用 `--aapt2` 指定路径。
 
 ```sh
-python3 tools/check_apk.py --qa app/build/outputs/apk/preview/app-preview.apk
+python3 tools/check_apk.py --qa app/build/outputs/apk/release/app-release.apk
+# 检查原包名的未签名构建
+./gradlew :app:assembleRelease
 python3 tools/check_apk.py app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
@@ -77,4 +79,4 @@ python3 tools/check_apk.py app/build/outputs/apk/release/app-release-unsigned.ap
 - [data](app/src/main/java/io/gittask/app/data) 负责磁盘写入、备份、旧格式读取和自选示例。
 - [sync](app/src/main/java/io/gittask/app/sync) 负责历史版本、清单差异、凭据存储和服务访问。
 - [应用页面](app/src/main/java/io/gittask/app) 与 [界面组件](app/src/main/java/io/gittask/app/ui) 使用 Kotlin、Android Views、One UI Design 和 SESL。
-- [资源](app/src/main/res) 包含英文、简体中文、繁体中文和深浅两套配色。正式版和测试版分别注册三星主题资源。
+- [资源](app/src/main/res) 包含英文、简体中文、繁体中文和深浅两套配色。两个包名分别注册三星主题资源。

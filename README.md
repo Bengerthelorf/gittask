@@ -3,7 +3,7 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.16-blue?logo=flutter)](https://flutter.dev)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
-[Native Android preview for One UI](oneui/README.md) · [Design guidelines](oneui/docs/design.md)
+[Download GitTask for Android](https://github.com/Bengerthelorf/gittask/releases/latest) · [Native Android for One UI](oneui/README.md) · [Design guidelines](oneui/docs/design.md)
 
 The independent Kotlin app in `oneui/` supports offline tasks, branch comparisons, conflict resolution and [opt-in sync and backup](oneui/docs/sync.md). The Flutter project remains at the repository root.
 
