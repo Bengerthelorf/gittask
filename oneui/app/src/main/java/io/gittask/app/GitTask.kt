@@ -7,9 +7,11 @@ import android.os.Build
 import android.util.TypedValue
 import androidx.appcompat.app.AppCompatDelegate
 import io.gittask.app.data.Catalog
+import io.gittask.app.sync.SyncManager
 
 class GitTask : Application() {
     val catalog by lazy { Catalog(this) }
+    internal val cloud by lazy { SyncManager(this, catalog) }
 
     override fun onCreate() {
         super.onCreate()
@@ -19,6 +21,7 @@ class GitTask : Application() {
 
 val Context.preferences get() = getSharedPreferences("appearance", Context.MODE_PRIVATE)
 val Context.catalog get() = (applicationContext as GitTask).catalog
+internal val Context.cloud get() = (applicationContext as GitTask).cloud
 
 /** Samsung's resource overlay takes priority over a saved per-app tint.
  * Check the actual SESL resources, since a Samsung device can also opt out.

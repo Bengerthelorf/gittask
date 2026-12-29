@@ -6,12 +6,16 @@ android {
     compileSdkMinor = 1
     buildToolsVersion = "36.0.0"
 
+    val microsoftId = providers.gradleProperty("gitTaskMicrosoftClientId")
+        .orElse(providers.environmentVariable("GITTASK_MICROSOFT_CLIENT_ID")).orElse("").get()
+    require(microsoftId.isEmpty() || microsoftId.matches(Regex("[0-9a-fA-F-]{36}")))
     defaultConfig {
+        buildConfigField("String", "MICROSOFT_CLIENT_ID", "\"$microsoftId\"")
         applicationId = "io.gittask.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0.0-preview"
+        versionCode = 3
+        versionName = "2.1.0-preview"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -64,6 +68,9 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.google.android.gms:play-services-auth:21.4.0")
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("androidx.test:core:1.7.0")
     testImplementation("org.robolectric:robolectric:4.16.1")

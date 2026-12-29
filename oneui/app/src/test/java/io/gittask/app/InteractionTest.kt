@@ -89,6 +89,29 @@ class InteractionTest {
         RepositoryActivity::class.java, Intent(app, RepositoryActivity::class.java).putExtra("repository", item.id),
     ).setup().also { settle() }
 
+    @Test fun syncIsOptInAndListsAreIndependent() {
+        val repo = fixture()
+        val c = Robolectric.buildActivity(SyncActivity::class.java,
+            Intent(app, SyncActivity::class.java).putExtra("repository", repo.id)).setup()
+        val page = c.get()
+        val root = page.window.decorView
+        await("sync locations") { root.textNode("OneDrive") != null }
+        for (name in listOf("Google Drive", "WebDAV", "OneDrive")) {
+            assertNotNull(root.textNode(name))
+            assertFalse(root.nodes().filterIsInstance<android.widget.CheckBox>().first {
+                it.contentDescription == name
+            }.isChecked)
+        }
+        assertNull(catalog.binding(repo.id))
+        assertTrue(app.cloud.config(repo.id).destinations.isEmpty())
+        root.textNode("WebDAV")!!.press()
+        val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog()!!
+        dialog.cancel()
+        settle()
+        assertTrue(app.cloud.config(repo.id).destinations.isEmpty())
+        c.pause().stop().destroy()
+    }
+
     @Test fun repositoryFormRestoresDraftValidatesAndCreates() {
         runBlocking { assertTrue(catalog.state.first { it !is CatalogState.Loading } is CatalogState.Ready) }
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()

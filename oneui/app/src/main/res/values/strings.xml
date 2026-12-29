@@ -148,7 +148,7 @@
     <string name="color_red">Red</string>
     <string name="color_indigo">Indigo</string>
     <string name="language">Language</string>
-    <string name="data">Local data</string>
+    <string name="data">Data</string>
     <string name="export_backup">Export backup</string>
     <string name="export_detail">Save all repositories and history as plain JSON.</string>
     <string name="import_backup">Import repositories</string>

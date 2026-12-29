@@ -145,7 +145,7 @@
     <string name="color_red">红色</string>
     <string name="color_indigo">靛蓝</string>
     <string name="language">语言</string>
-    <string name="data">本地数据</string>
+    <string name="data">数据</string>
     <string name="export_backup">导出备份</string>
     <string name="export_detail">将所有仓库和历史保存为明文 JSON 文件。</string>
     <string name="import_backup">导入仓库</string>

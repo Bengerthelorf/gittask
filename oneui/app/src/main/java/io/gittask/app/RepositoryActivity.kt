@@ -116,6 +116,9 @@ class RepositoryActivity : PageActivity() {
             merge(if (current.isMain) repository.branches.last() else current)
         }
         menu.action(R.string.edit_repo) { editRepository(repository) }
+        menu.action(R.string.sync_title) {
+            startActivity(Intent(this, SyncActivity::class.java).putExtra("repository", repoId))
+        }
         menu.action(R.string.settings) { startActivity(Intent(this, SettingsActivity::class.java)) }
         return true
     }

@@ -5,7 +5,7 @@
 
 [Native Android preview for One UI](oneui/README.md) · [Design guidelines](oneui/docs/design.md)
 
-The independent Kotlin app in `oneui/` supports offline tasks, branch comparisons, conflict resolution and backups. The Flutter project remains at the repository root.
+The independent Kotlin app in `oneui/` supports offline tasks, branch comparisons, conflict resolution and [opt-in sync and backup](oneui/docs/sync.md). The Flutter project remains at the repository root.
 
 GitTask integrates Git workflows into task management, enabling efficient task tracking and seamless team collaboration through branch management, commit histories, and repository concepts.
 

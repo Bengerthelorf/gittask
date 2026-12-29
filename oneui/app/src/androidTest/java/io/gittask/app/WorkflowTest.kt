@@ -73,6 +73,30 @@ class WorkflowTest {
         }
     }
 
+    @Test fun syncPageStartsOfflineAndDeviceKeyProtectsCredentials() = fixture { repo ->
+        val activity = launch<SyncActivity>(repo)
+        try {
+            await("history destinations") {
+                val labels = activity.window.decorView.descendants().filterIsInstance<TextView>()
+                labels.any { it.text.toString() == "WebDAV" }
+            }
+            assertTrue(app.cloud.config(repo.id).destinations.isEmpty())
+            val vault = app.cloud.accounts.vault
+            val key = "test-" + java.util.UUID.randomUUID()
+            val value = java.util.UUID.randomUUID().toString()
+            try {
+                vault.put(key, org.json.JSONObject().put("value", value))
+                assertEquals(value, vault.get(key).getString("value"))
+                val raw = app.getSharedPreferences("cloud_accounts", 0).getString(key, null)
+                assertFalse(checkNotNull(raw).contains(value))
+            } finally {
+                vault.forget(key)
+            }
+        } finally {
+            onMain { activity.finish() }
+        }
+    }
+
     @Test fun statusTapPersistsAndHistoryNavigates() = fixture { repo ->
         val activity = launch<RepositoryActivity>(repo)
         try {

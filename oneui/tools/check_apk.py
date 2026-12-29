@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Adapted from Bengerthelorf/pikpak-droid .github/check-theme.py (7f081a9).
-# GitTask changes include package names, version consistency and offline permissions.
+# GitTask changes include package names, version consistency and sync permissions.
 """Check GitTask IDs, privacy settings and One UI resources in the packaged APK."""
 import argparse
 import re
@@ -20,8 +20,13 @@ def check(apk, aapt, expected_package):
     if not package or package[1] != expected_package:
         raise ValueError(f"expected package {expected_package}")
     badging = dump("badging")
-    if re.search(r"^uses-permission[^:]*:.*'android[.]permission[.]", badging, re.MULTILINE):
-        raise ValueError("unexpected Android permission in the offline application")
+    permissions = set(re.findall(r"^uses-permission[^:]*:.*?'(android[.]permission[.][^']+)'", badging, re.MULTILINE))
+    if permissions != {"android.permission.INTERNET"}:
+        raise ValueError(f"unexpected Android permissions: {permissions}")
+    if not re.search(r'android:usesCleartextTraffic(?:\([^)]+\))?="?(?:false|0x0)\b', manifest):
+        raise ValueError("cleartext sync traffic must be disabled")
+    if "application-label:'GitTask'" not in badging:
+        raise ValueError("application label must match GitTask")
     version = re.search(r"versionCode='(\d+)' versionName='([^']+)'", badging)
     if not version:
         raise ValueError("missing version label")

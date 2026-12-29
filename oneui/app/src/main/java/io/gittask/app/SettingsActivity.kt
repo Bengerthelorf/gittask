@@ -100,6 +100,9 @@ class SettingsList : PreferenceFragmentCompat() {
         }
 
         val storage = category(R.string.data)
+        storage.option(R.string.sync_title, getString(R.string.sync_info), Icons.drawable.ic_oui_sync) {
+            startActivity(Intent(page, SyncActivity::class.java))
+        }
         backup = storage.option(R.string.export_backup, getString(R.string.export_detail), Icons.drawable.ic_oui_upload) {
             createDocument.launch("GitTask-${LocalDate.now()}.json")
         }

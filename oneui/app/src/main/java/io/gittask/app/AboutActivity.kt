@@ -120,6 +120,7 @@ class AboutActivity : PageActivity() {
             "One UI Design  ·  MIT" to "oneui-design.txt",
             "One UI Icons  ·  MIT" to "oneui-icons.txt",
             "SESL, AndroidX, PikPak-Droid  ·  Apache 2.0" to "apache-2.0.txt",
+            "OkHttp, Okio  ·  Apache 2.0" to "apache-2.0.txt",
         )
         val names = notices.keys.toTypedArray()
         AlertDialog.Builder(this).setTitle(R.string.licenses).setItems(names) { _, index ->

@@ -1,6 +1,9 @@
 package io.gittask.app.data
 
 import android.content.Context
+import io.gittask.app.sync.Binding
+import io.gittask.app.sync.Payload
+import org.json.JSONObject
 import android.util.AtomicFile
 import io.gittask.app.model.Repository
 import io.gittask.app.model.newId
@@ -19,6 +22,7 @@ sealed interface CatalogState {
 }
 
 class Catalog(context: Context) {
+    private val cloudSettings = context.getSharedPreferences("history_sync", Context.MODE_PRIVATE)
     private val disk = AtomicFile(File(context.filesDir, "catalog.json"))
     private val legacy = File(context.getDir("flutter", Context.MODE_PRIVATE), "repositories.hive")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -26,6 +30,11 @@ class Catalog(context: Context) {
     private val mutable = MutableStateFlow<CatalogState>(CatalogState.Loading)
     val state = mutable.asStateFlow()
     val items get() = (state.value as? CatalogState.Ready)?.repositories.orEmpty()
+
+    // Written in the same AtomicFile transaction as tasks. File-picker exports
+    // intentionally omit cloud bindings, installation IDs and credentials.
+    @Volatile private var bindings = emptyMap<String, Binding>()
+    internal fun binding(id: String) = bindings[id]
 
     init { load() }
 
@@ -36,8 +45,14 @@ class Catalog(context: Context) {
             mutable.value = try {
                 val data = when {
                     disk.baseFile.exists() || File(disk.baseFile.path + ".bak").exists() ->
-                        CatalogJson.decode(disk.readFully().decodeToString(throwOnInvalidSequence = true))
-                    legacy.exists() -> readHive(legacy.readBytes()).also(::write)
+                        disk.readFully().decodeToString(throwOnInvalidSequence = true).let { raw ->
+                            val connections = JSONObject(raw).optJSONObject("connections")
+                            bindings = connections?.keys()?.asSequence()?.associateWith {
+                                Binding.read(connections.getJSONObject(it))
+                            }.orEmpty()
+                            CatalogJson.decode(raw)
+                        }
+                    legacy.exists() -> readHive(legacy.readBytes()).also { write(it) }
                     else -> emptyList()
                 }
                 CatalogState.Ready(data)
@@ -47,12 +62,16 @@ class Catalog(context: Context) {
         }
     }
 
-    private fun write(data: List<Repository>) {
-        val bytes = CatalogJson.encode(data).toByteArray()
+    private fun write(data: List<Repository>, links: Map<String, Binding> = bindings) {
+        val remaining = links.filterKeys { id -> data.any { it.id == id } }
+        val root = JSONObject(CatalogJson.encode(data))
+        if (remaining.isNotEmpty()) root.put("connections", JSONObject(remaining.mapValues { it.value.json() }))
+        val bytes = root.toString().toByteArray()
         val file = disk.startWrite()
         try {
             file.write(bytes)
             disk.finishWrite(file)
+            bindings = remaining
         } catch (failure: Throwable) {
             disk.failWrite(file)
             throw failure
@@ -67,8 +86,31 @@ class Catalog(context: Context) {
                 val current = (mutable.value as CatalogState.Ready).repositories
                 val next = update(current)
                 if (current != next) {
+                    // Re-importing a removed repository must never resume an old cloud subscription.
+                    val removed = current.map { it.id }.toSet() - next.map { it.id }.toSet()
+                    if (removed.isNotEmpty()) {
+                        val edit = cloudSettings.edit()
+                        removed.forEach { edit.remove("repo-$it") }
+                        check(edit.commit())
+                    }
                     write(next)
                     mutable.value = CatalogState.Ready(next)
+                }
+            }
+        }
+
+    internal suspend fun synced(previous: Repository?, next: Payload) =
+        withContext(Dispatchers.IO + NonCancellable) {
+            lock.withLock {
+                val current = (mutable.value as CatalogState.Ready).repositories
+                val id = next.repository.id
+                check(current.firstOrNull { it.id == id } == previous)
+                val items = if (previous == null) current + next.repository
+                    else current.map { if (it.id == id) next.repository else it }
+                val links = if (next.binding == null) bindings - id else bindings + (id to next.binding)
+                if (current != items || links != bindings) {
+                    write(items, links)
+                    mutable.value = CatalogState.Ready(items)
                 }
             }
         }

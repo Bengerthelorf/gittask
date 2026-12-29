@@ -145,7 +145,7 @@
     <string name="color_red">紅色</string>
     <string name="color_indigo">靛藍</string>
     <string name="language">語言</string>
-    <string name="data">本機資料</string>
+    <string name="data">資料</string>
     <string name="export_backup">匯出備份</string>
     <string name="export_detail">將所有儲存庫和記錄儲存為明文 JSON 檔案。</string>
     <string name="import_backup">匯入儲存庫</string>

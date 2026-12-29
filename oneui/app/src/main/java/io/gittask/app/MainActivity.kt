@@ -26,6 +26,7 @@ class MainActivity : PageActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         layout(R.layout.home, savedInstanceState, back = false)
+        cloud // Start publishing only explicitly enabled history locations.
         rows = Rows(findViewById(R.id.list))
         bar.setTitle("GitTask")
         watchCatalog()
